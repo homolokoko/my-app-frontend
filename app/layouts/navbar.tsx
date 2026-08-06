@@ -1,8 +1,9 @@
 const navbar = () => {
     return (
         <>
-            <div className="p-7 shadow">
-                <img src={'./globe.svg'} className="w-8 h-8" alt="" />
+            <div className="flex w-full p-7 shadow ">
+                <div className="text-2xl font-bold">💠 Navbar</div>
+                <div></div>
             </div>
         </>
     );
