@@ -1,14 +1,28 @@
 "use client"
 
-import { useState } from "react"
+import { edit } from "@/app/services/country";
+import { useEffect, useState } from "react"
 import { create } from "@/app/services/country";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 
 const page = () => {
+
+    const param = useParams();
 
     const [common, setCommon] = useState("");
     const [official, setOfficial] = useState("");
     const [population, setPopulation] = useState("");
+
+    useEffect(() => {
+        edit(param.id)
+            .then((response) => {
+                let data = response.data;
+                setCommon(data.common);
+                setOfficial(data.official);
+                setPopulation(data.population);
+            })
+    });
 
     const formSubmit = async () => {
         await create({ common: common, official: official, population: population })
@@ -21,7 +35,7 @@ const page = () => {
 
     return (
         <>
-            <div className="p-5 rounded shadow flex flex-col gap-5">
+            <div className="p-5 rounded shadow flex gap-5">
                 <div className="space-y-4">
                     <label htmlFor="">Comman Name</label>
                     <input type="text" value={common} onChange={(e) => setCommon(e.target.value)} className="border border-gray-300 rounded px-4 py-1 w-full" />

@@ -27,6 +27,7 @@ const page = () => {
     }
 
     const getResult = () => {
+        setDatatable({ data: [], links: [] });
         datapages(page, perpage, filter)
             .then(response => setDatatable(response.data))
     }
@@ -41,49 +42,51 @@ const page = () => {
                         <td className="p-2 border border-gray-300 text-xs font-semibold" rowSpan={2}>No.</td>
                         <td className="p-2 border border-gray-300 text-xs font-semibold" rowSpan={2}>Common</td>
                         <td className="p-2 border border-gray-300 text-xs font-semibold" rowSpan={2}>Official</td>
-                        <td className="p-2 border border-gray-300 text-xs font-semibold" rowSpan={2}>Created At</td>
-                        <td className="p-2 border border-gray-300 text-xs font-semibold" rowSpan={2}>Updated At</td>
                         <td className="p-2 border border-gray-300 text-xs font-semibold">Action</td>
                     </tr>
                     <tr>
                         <td className="p-2 border border-gray-300 text-xs font-semibold">
-                            <Link href="/country/create" className="px-5 py-2 text-xs font-semibold uppercase bg-teal-300 text-neutral rounded">Add</Link>
+                            <Link href="/country/create" className="p-1 text-xs font-semibold uppercase bg-indigo-600 text-white rounded">Add</Link>
                         </td>
                     </tr>
                 </thead>
                 <tbody>
                     {
-                        datatable.data.map((elem, index) =>
-                            <tr key={elem.id}>
-                                <td className="p-2 border border-gray-300 text-xs">{index + 1}</td>
-                                <td className="p-2 border border-gray-300 text-xs">{elem.common}</td>
-                                <td className="p-2 border border-gray-300 text-xs">{elem.official}</td>
-                                <td className="p-2 border border-gray-300 text-xs">{elem.created_at}</td>
-                                <td className="p-2 border border-gray-300 text-xs">{elem.updated_at}</td>
-                                <td className="p-2 border border-gray-300 text-xs">
-
-                                    <div className="flex gap-2">
-                                        <Link href={`/country/inspect/${elem.id}`} className="px-3 py-2 text-xs font-semibold uppercase bg-sky-300 text-neutral-700 rounded">Inspect</Link>
-                                        <Link href={`/country/update/${elem.id}`} className="px-3 py-2 text-xs font-semibold uppercase bg-yellow-300 text-neutral-700 rounded">Update</Link>
-                                        <Link href={`/country/delete/${elem.id}`} className="px-3 py-2 text-xs font-semibold uppercase bg-red-300 text-neutral-700 rounded">Delete</Link>
-                                    </div>
-                                </td>
+                        datatable.data.length === 0 ?
+                            <tr>
+                                <td className="p-2 border border-gray-300 text-xs" colSpan={4}>Loading.....</td>
                             </tr>
-                        )
+                            : datatable.data.map((elem, index) =>
+                                <tr key={elem.id}>
+                                    <td className="p-2 border border-gray-300 text-xs">{index + 1}</td>
+                                    <td className="p-2 border border-gray-300 text-xs">{elem.common}</td>
+                                    <td className="p-2 border border-gray-300 text-xs">{elem.official}</td>
+                                    <td className="p-2 border border-gray-300 text-xs">
+
+                                        <div className="flex gap-1">
+                                            <Link href={`/country/inspect/${elem.id}`} className="p-1 text-xs font-semibold uppercase bg-cyan-600 text-white rounded">Inspect</Link>
+                                            <Link href={`/country/update/${elem.id}`} className="p-1 text-xs font-semibold uppercase bg-teal-600 text-white rounded">Update</Link>
+                                            <Link href={`/country/delete/${elem.id}`} className="p-1 text-xs font-semibold uppercase bg-orange-600 text-white rounded">Delete</Link>
+                                        </div>
+                                    </td>
+                                </tr>
+                            )
                     }
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colSpan={6} className="p-2 border border-gray-300">
-                            <div className="w-full flex p-3">
-                                <button onClick={() => pickPage(datatable.first_page_url)} className="px-3 text-xs text-center font-semibold py-1 hover:bg-gray-100 border border-gray-500">◀◀</button>
-                                {
-                                    datatable.links.map((link, index) =>
-                                        <button onClick={() => { pickPage(link.url) }} key={index + 1}
-                                            className={`px-3 text-xs text-center font-semibold py-1 hover:bg-gray-100 border border-gray-500 ${link.active ?? 'bg-sky-300'}`} >{link.label}</button>
-                                    )
-                                }
-                                <button onClick={() => pickPage(datatable.last_page_url)} className="px-3 text-xs text-center font-semibold py-1 hover:bg-gray-100 border border-gray-500">▶▶</button>
+                        <td colSpan={4} className="p-2 border border-gray-300">
+                            <div className="w-full flex justify-start">
+                                <div className="flex overflow-hidden rounded divide-x border">
+                                    <button onClick={() => pickPage(datatable.first_page_url)} className="px-3 text-xs text-center font-semibold py-1 hover:bg-gray-100">◀◀</button>
+                                    {
+                                        datatable.links.map((link, index) =>
+                                            <button disabled={link.active} onClick={() => { pickPage(link.url) }} key={index + 1}
+                                                className={`px-3 text-xs text-center font-semibold py-1 ${link.active ? 'bg-gray-600 text-white' : 'hover:bg-gray-100 text-gray-600'}`} >{link.label}</button>
+                                        )
+                                    }
+                                    <button onClick={() => pickPage(datatable.last_page_url)} className="px-3 text-xs text-center font-semibold py-1 hover:bg-gray-100">▶▶</button>
+                                </div>
                             </div>
                         </td>
                     </tr>

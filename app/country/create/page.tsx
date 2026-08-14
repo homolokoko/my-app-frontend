@@ -21,7 +21,7 @@ const page = () => {
 
     return (
         <>
-            <div className="p-5 rounded shadow flex flex-col gap-5">
+            <div className="p-5 rounded shadow flex gap-5">
                 <div className="space-y-4">
                     <label htmlFor="">Comman Name</label>
                     <input type="text" value={common} onChange={(e) => setCommon(e.target.value)} className="border border-gray-300 rounded px-4 py-1 w-full" />

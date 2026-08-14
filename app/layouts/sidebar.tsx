@@ -12,6 +12,7 @@ const sidebar = () => {
         <div className="h-screen p-7 transition-transform shadow divide-y space-y-5">
             <ul>
                 <li><Link href="/overview" className="inline-block px-5 py-3 rounded hover:bg-gray-100 w-64">📊 Overview</Link></li>
+                <li><Link href="/country/list" className="inline-block px-5 py-3 rounded hover:bg-gray-100 w-64">🌎 Country</Link></li>
                 <li>
                     <button onClick={() => setShowPageMenu(!showPageMenu)} className="flex px-5 py-3 rounded hover:bg-gray-100 w-64 justify-between cursor-pointer">
                         <div>📄 Pages</div><span>⏷</span>

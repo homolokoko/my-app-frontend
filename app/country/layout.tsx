@@ -11,13 +11,13 @@ const layout = ({ children }) => {
         <>
             <div className="px-11 py-7">
                 <div className="">
-                    <div className="grid grid-cols-5">
-                        <div className={`p-7 text-center text-xl font-semibold uppercase ${linkClass("/country/list") ? 'bg-slate-300 text-white' : ' bg-slate-50 text-slate-500'}`}>List</div>
-                        <div className={`p-7 text-center text-xl font-semibold uppercase ${linkClass("/country/create") ? 'bg-teal-300 text-white' : ' bg-teal-50 text-teal-500'}`}>Add</div>
-                        <div className={`p-7 text-center text-xl font-semibold uppercase ${linkClass("/country/inspect") ? 'bg-sky-300 text-white' : ' bg-sky-50 text-sky-500'}`}>Inspect</div>
-                        <div className={`p-7 text-center text-xl font-semibold uppercase ${linkClass("/country/update") ? 'bg-yellow-300 text-white' : ' bg-yellow-50 text-yellow-500'}`}>Update</div>
-                        <div className={`p-7 text-center text-xl font-semibold uppercase ${linkClass("/country/delete") ? 'bg-red-300 text-white' : ' bg-red-50 text-red-500'}`}>Delete</div>
-                    </div>
+                    {/* <div className="grid grid-cols-5 divide-gray-200 divide-x border border-gray-200">
+                        <div className={`p-4 text-center uppercase ${linkClass("/country/list") ? 'bg-slate-600 text-white' : '  text-gray-700'}`}>List</div>
+                        <div className={`p-4 text-center uppercase ${linkClass("/country/create") ? 'bg-teal-600 text-white' : '  text-gray-700'}`}>Add</div>
+                        <div className={`p-4 text-center uppercase ${linkClass("/country/inspect") ? 'bg-sky-600 text-white' : '  text-gray-700'}`}>Inspect</div>
+                        <div className={`p-4 text-center uppercase ${linkClass("/country/update") ? 'bg-yellow-600 text-white' : '  text-gray-700'}`}>Update</div>
+                        <div className={`p-4 text-center uppercase ${linkClass("/country/delete") ? 'bg-red-600 text-white' : '  text-gray-700'}`}>Delete</div>
+                    </div> */}
                     {children}
                 </div>
             </div>
