@@ -1,5 +1,6 @@
 {
     "conventionalCommits.scopes": [
-        "country"
+        "country",
+        "student"
     ]
 }
